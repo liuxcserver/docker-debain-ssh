@@ -6,7 +6,7 @@ RUN apt-get update && \
     mkdir -p /run/sshd && \
     ssh-keygen -A && \
     sed -i 's/#PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config && \
-    echo 'root:your_secure_password' | chpasswd
+    echo 'root:123456' | chpasswd
 
 EXPOSE 22
 CMD ["/usr/sbin/sshd", "-D"]
