@@ -16,7 +16,7 @@ RUN groupadd -g ${APP_GID} app 2>/dev/null || true && \
     chmod 0440 /etc/sudoers.d/app
 
 # 确保 SSH 配置正确
-RUN sed -i 's/^#\?Port .*/Port 2222/' /etc/ssh/sshd_config && \
+RUN sed -i 's/^#\?Port .*/Port 38722/' /etc/ssh/sshd_config && \
     sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config && \
     echo "AllowUsers app" >> /etc/ssh/sshd_config && \
     echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config
@@ -25,6 +25,6 @@ RUN sed -i 's/^#\?Port .*/Port 2222/' /etc/ssh/sshd_config && \
 RUN printf '#!/bin/sh\nset -e\nif [ -n "$APP_PASSWORD" ]; then echo "app:$APP_PASSWORD" | chpasswd; else echo "WARNING: APP_PASSWORD is not set!" >&2; fi\nexec /usr/sbin/sshd -D -e\n' > /entrypoint.sh && \
     chmod +x /entrypoint.sh
 
-EXPOSE 2222
+EXPOSE 38722
 
 ENTRYPOINT ["/entrypoint.sh"]
